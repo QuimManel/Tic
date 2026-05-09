@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pluralismo e Diversidade Cultural — Infográfico Síntese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2E9D5;
+    --paper-2: #EADFC4;
+    --ink: #1B1D2A;
+    --ink-soft: #3A3D52;
+    --terracotta: #B85432;
+    --terracotta-deep: #8E3E22;
+    --teal: #1F4E55;
+    --teal-deep: #133438;
+    --gold: #A88440;
+    --rule: rgba(27, 29, 42, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #d6cdb6;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding: 28px 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(184, 84, 50, 0.06), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(31, 78, 85, 0.08), transparent 45%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1, 0 0 0 0 0.1, 0 0 0 0 0.1, 0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    box-shadow: 0 25px 55px -20px rgba(0,0,0,0.35), 0 8px 18px rgba(0,0,0,0.12);
+    padding: 22mm 18mm 18mm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* corner decorations */
+  .page::before, .page::after {
+    content: "";
+    position: absolute;
+    width: 70px; height: 70px;
+    border: 1.5px solid var(--ink);
+    opacity: 0.55;
+  }
+  .page::before { top: 10mm; left: 10mm; border-right: none; border-bottom: none; }
+  .page::after { bottom: 10mm; right: 10mm; border-left: none; border-top: none; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .eyebrow span { color: var(--ink-soft); margin: 0 8px; }
+  .authors {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  h1 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+  .subtitle {
+    margin-top: 12px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.4;
+  }
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 4px;
+  }
+  .ornament .line { width: 40px; height: 1px; background: var(--ink); opacity: 0.35; }
+  .ornament .dot { width: 5px; height: 5px; background: var(--terracotta); transform: rotate(45deg); }
+
+  /* DEFINITIONS */
+  .defs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 18px;
+    margin-top: 18px;
+    margin-bottom: 18px;
+  }
+  .defs .divider {
+    width: 1px;
+    background: var(--rule);
+  }
+  .def {
+    padding: 4px 4px 0;
+  }
+  .def .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 30px;
+    color: var(--terracotta);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .def h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .def p {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .def p strong { color: var(--ink); font-weight: 600; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 22px;
+    height: 1.5px;
+    background: var(--terracotta);
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* PRINCIPLES — UNESCO articles */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .principle {
+    background: var(--paper-2);
+    border: 1px solid rgba(27, 29, 42, 0.1);
+    padding: 12px 11px 11px;
+    position: relative;
+  }
+  .principle .art {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .principle h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 7px;
+    letter-spacing: -0.01em;
+  }
+  .principle p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* QUOTE */
+  blockquote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 24px 16px;
+    margin-bottom: 18px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  blockquote .mark {
+    font-family: 'Fraunces', serif;
+    font-size: 70px;
+    line-height: 0.7;
+    color: var(--terracotta);
+    font-style: italic;
+    font-weight: 300;
+    align-self: start;
+    margin-top: 8px;
+  }
+  blockquote p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--paper);
+    font-weight: 300;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-style: normal;
+    font-size: 8.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* TIMELINE */
+  .timeline-wrap {
+    margin-bottom: 18px;
+  }
+  .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding-top: 4px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 4%;
+    right: 4%;
+    height: 1.5px;
+    background: var(--ink);
+    opacity: 0.4;
+  }
+  .tl-item {
+    position: relative;
+    text-align: center;
+    padding: 0 4px;
+  }
+  .tl-node {
+    width: 14px;
+    height: 14px;
+    background: var(--paper);
+    border: 2px solid var(--terracotta);
+    border-radius: 50%;
+    margin: 14px auto 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-item.featured .tl-node {
+    background: var(--terracotta);
+    box-shadow: 0 0 0 4px rgba(184, 84, 50, 0.18);
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .tl-label {
+    font-size: 9px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .tl-label strong { color: var(--ink); display: block; margin-bottom: 2px; font-weight: 700; font-size: 9.5px; }
+
+  /* ENTITIES GRID */
+  .entities {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .entity {
+    border: 1px solid var(--rule);
+    padding: 10px 9px;
+    background: rgba(255,255,255,0.18);
+  }
+  .entity .badge {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--paper);
+    background: var(--teal);
+    padding: 2px 6px 3px;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .entity:nth-child(1) .badge { background: var(--terracotta); }
+  .entity:nth-child(3) .badge { background: var(--gold); color: var(--ink); }
+  .entity:nth-child(5) .badge { background: var(--ink); }
+  .entity h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+  .entity p {
+    font-size: 9px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  /* KEY CONCEPTS */
+  .concepts {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: stretch;
+  }
+  .concept-block {
+    border: 1px solid var(--rule);
+    padding: 13px 14px;
+    position: relative;
+  }
+  .concept-block.dark {
+    background: var(--teal);
+    color: var(--paper);
+    border-color: var(--teal);
+  }
+  .concept-block h4 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .concept-block.dark h4 { color: var(--paper); }
+  .concept-block ul { list-style: none; }
+  .concept-block li {
+    font-size: 10px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+  .concept-block.dark li { color: rgba(242, 233, 213, 0.92); }
+  .concept-block li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+  .concept-block.dark li::before { color: var(--gold); }
+
+  /* PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .pillar {
+    text-align: center;
+    padding: 10px 6px;
+  }
+  .pillar .icon {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 6px;
+  }
+  .pillar h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .pillar p {
+    font-size: 8.5px;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 8px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  footer .sources { max-width: 70%; line-height: 1.45; }
+  footer .sources strong { color: var(--ink); display: block; margin-bottom: 3px; letter-spacing: 0.18em; }
+  footer .meta { text-align: right; line-height: 1.5; }
+  footer .meta strong { display: block; color: var(--terracotta); letter-spacing: 0.22em; font-weight: 700; }
+
+  /* PRINT */
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <div class="eyebrow">Trabalho de Grupo</div>
+    <div class="authors">Joaquim Paulino &nbsp;·&nbsp; José Penha</div>
+    <h1>Pluralismo &amp; <em>Diversidade Cultural</em></h1>
+    <div class="ornament">
+      <div class="line"></div>
+      <div class="dot"></div>
+      <div class="line"></div>
+    </div>
+    <p class="subtitle">«A diversidade cultural é tão necessária para a Humanidade como a biodiversidade o é para a natureza.» — UNESCO, 2001</p>
+  </header>
+
+  <!-- DEFINIÇÕES -->
+  <section class="defs">
+    <div class="def">
+      <div class="num">i.</div>
+      <h2>Diversidade Cultural</h2>
+      <p>Pluralidade de identidades, tradições, línguas, valores e modos de viver dos grupos humanos. <strong>Património comum da Humanidade</strong> e fonte de inovação, criatividade e desenvolvimento.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="def">
+      <div class="num">ii.</div>
+      <h2>Pluralismo Cultural</h2>
+      <p>É a <strong>expressão política</strong> dessa diversidade: políticas de inclusão e participação que permitem a convivência harmoniosa entre identidades plurais num quadro democrático.</p>
+    </div>
+  </section>
+
+  <!-- PRINCÍPIOS -->
+  <div class="section-title">Quatro Princípios Estruturantes · UNESCO 2001</div>
+  <section class="principles">
+    <div class="principle">
+      <div class="art">Artigo 1.º</div>
+      <h3>Património comum da Humanidade</h3>
+      <p>Reconhecida e afirmada em benefício das gerações presentes e futuras.</p>
+    </div>
+    <div class="principle">
+      <div class="art">Artigo 2.º</div>
+      <h3>Pluralismo &amp; coesão social</h3>
+      <p>Inclusão e participação de todos como garantia de paz e vitalidade democrática.</p>
+    </div>
+    <div class="principle">
+      <div class="art">Artigo 4.º</div>
+      <h3>Direitos humanos primeiro</h3>
+      <p>A diversidade nunca pode justificar a violação de direitos humanos garantidos.</p>
+    </div>
+    <div class="principle">
+      <div class="art">Artigo 5.º</div>
+      <h3>Direitos culturais</h3>
+      <p>Língua materna, educação que respeite a identidade, participação na vida cultural.</p>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <blockquote>
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p>Ninguém pode invocar a diversidade cultural para justificar a violação dos direitos humanos garantidos pelo direito internacional, nem para restringir o seu âmbito.</p>
+      <cite>Artigo 4.º · Declaração Universal sobre a Diversidade Cultural</cite>
+    </div>
+  </blockquote>
+
+  <!-- TIMELINE -->
+  <div class="section-title">Linha do Tempo · Marcos Normativos</div>
+  <section class="timeline-wrap">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-year">1948</div>
+        <div class="tl-label"><strong>DUDH</strong>Declaração Universal dos Direitos Humanos</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-year">1966</div>
+        <div class="tl-label"><strong>Pactos Int.</strong>Direitos Civis, Políticos, Económicos, Sociais e Culturais</div>
+      </div>
+      <div class="tl-item featured">
+        <div class="tl-node"></div>
+        <div class="tl-year">2001</div>
+        <div class="tl-label"><strong>Decl. UNESCO</strong>Diversidade Cultural — património comum</div>
+      </div>
+      <div class="tl-item featured">
+        <div class="tl-node"></div>
+        <div class="tl-year">2005</div>
+        <div class="tl-label"><strong>Convenção UNESCO</strong>Proteção das expressões culturais</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-year">2008</div>
+        <div class="tl-label"><strong>Livro Branco</strong>Diálogo Intercultural — Conselho da Europa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTIDADES -->
+  <div class="section-title">Quem Faz · Atores Institucionais</div>
+  <section class="entities">
+    <div class="entity">
+      <div class="badge">UNESCO</div>
+      <h4>Autoridade mundial</h4>
+      <p>Define a moldura jurídica e ética global da diversidade cultural.</p>
+    </div>
+    <div class="entity">
+      <div class="badge">ONU · UNAOC</div>
+      <h4>Aliança das Civilizações</h4>
+      <p>Diálogo intercultural e inter-religioso para prevenir conflitos.</p>
+    </div>
+    <div class="entity">
+      <div class="badge">CONS. EUROPA</div>
+      <h4>Direitos humanos</h4>
+      <p>«Viver juntos em igual dignidade»; Cidades Interculturais.</p>
+    </div>
+    <div class="entity">
+      <div class="badge">UE</div>
+      <h4>Unida na Diversidade</h4>
+      <p>Não-discriminação, multilinguismo, mobilidade cultural.</p>
+    </div>
+    <div class="entity">
+      <div class="badge">AIMA · PT</div>
+      <h4>Plano nacional</h4>
+      <p>Integração de migrantes e gestão da diversidade em Portugal.</p>
+    </div>
+  </section>
+
+  <!-- CONCEITOS-CHAVE -->
+  <div class="section-title">Ideias-Chave para Reter</div>
+  <section class="concepts">
+    <div class="concept-block dark">
+      <h4>Por que importa?</h4>
+      <ul>
+        <li>Garante a <em>paz</em> e a segurança internacionais</li>
+        <li>Alimenta a <em>criatividade</em> e o desenvolvimento</li>
+        <li>Reforça a <em>coesão social</em> e a democracia</li>
+        <li>Protege as <em>minorias</em> e os povos indígenas</li>
+      </ul>
+    </div>
+    <div class="concept-block">
+      <h4>Pluralismo cultural é…</h4>
+      <ul>
+        <li>Interação harmoniosa</li>
+        <li>Inclusão e participação</li>
+        <li>Indissociável da democracia</li>
+        <li>Vontade de viver em conjunto</li>
+      </ul>
+    </div>
+    <div class="concept-block">
+      <h4>Direitos culturais incluem…</h4>
+      <ul>
+        <li>Expressão na língua materna</li>
+        <li>Educação que respeite a identidade</li>
+        <li>Participar na vida cultural</li>
+        <li>Acesso ao conhecimento</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PILARES VISUAIS -->
+  <section class="pillars">
+    <div class="pillar">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" stroke="#1F4E55" stroke-width="1.5"/>
+        <path d="M4 24 H44 M24 4 V44" stroke="#1F4E55" stroke-width="1.2"/>
+        <path d="M24 4 C16 12 16 36 24 44 M24 4 C32 12 32 36 24 44" stroke="#B85432" stroke-width="1.2" fill="none"/>
+      </svg>
+      <h5>Diálogo</h5>
+      <p>Intercâmbio entre culturas em base de igualdade</p>
+    </div>
+    <div class="pillar">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="14" width="32" height="22" stroke="#1F4E55" stroke-width="1.5"/>
+        <circle cx="18" cy="25" r="4" stroke="#B85432" stroke-width="1.5"/>
+        <circle cx="30" cy="25" r="4" stroke="#B85432" stroke-width="1.5"/>
+        <path d="M14 36 L24 28 L34 36" stroke="#1F4E55" stroke-width="1.2"/>
+      </svg>
+      <h5>Inclusão</h5>
+      <p>Participação plena de todos os cidadãos</p>
+    </div>
+    <div class="pillar">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 6 L40 16 V32 L24 42 L8 32 V16 Z" stroke="#1F4E55" stroke-width="1.5" fill="none"/>
+        <path d="M24 6 V42 M8 16 L40 32 M40 16 L8 32" stroke="#B85432" stroke-width="1"/>
+      </svg>
+      <h5>Identidade</h5>
+      <p>Reconhecimento da pluralidade de pertenças</p>
+    </div>
+    <div class="pillar">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 36 C8 24 16 16 24 16 C32 16 40 24 40 36" stroke="#1F4E55" stroke-width="1.5" fill="none"/>
+        <circle cx="24" cy="14" r="4" stroke="#B85432" stroke-width="1.5"/>
+        <path d="M14 36 H34" stroke="#1F4E55" stroke-width="1.2"/>
+      </svg>
+      <h5>Dignidade</h5>
+      <p>Igual valor de cada pessoa e cultura</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="sources">
+      <strong>Fontes</strong>
+      UNESCO, Declaração Universal sobre a Diversidade Cultural (2001) · Convenção sobre a Proteção e Promoção da Diversidade das Expressões Culturais (2005) · Conselho da Europa, Livro Branco sobre o Diálogo Intercultural (2008) · ONU/UNAOC · Comissão Europeia · AIMA Portugal
+    </div>
+    <div class="meta">
+      <strong>Síntese</strong>
+      Cidadania &amp; Desenvolvimento
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

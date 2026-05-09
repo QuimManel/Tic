@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo 8 · Pluralismo e Diversidade Cultural</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2E9D5;
+    --paper-2: #EADFC4;
+    --paper-3: #E2D6B5;
+    --ink: #1B1D2A;
+    --ink-soft: #3A3D52;
+    --terracotta: #B85432;
+    --terracotta-deep: #8E3E22;
+    --teal: #1F4E55;
+    --teal-deep: #133438;
+    --gold: #A88440;
+    --rule: rgba(27, 29, 42, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(184, 84, 50, 0.08), transparent 45%),
+      radial-gradient(circle at 92% 88%, rgba(31, 78, 85, 0.10), transparent 50%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1, 0 0 0 0 0.1, 0 0 0 0 0.1, 0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 32px 40px;
+    position: relative;
+  }
+
+  /* Decorative corners */
+  .corner {
+    position: fixed;
+    width: 70px;
+    height: 70px;
+    border: 1.5px solid var(--ink);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .corner.tl { top: 24px; left: 24px; border-right: none; border-bottom: none; }
+  .corner.tr { top: 24px; right: 24px; border-left: none; border-bottom: none; }
+  .corner.bl { bottom: 24px; left: 24px; border-right: none; border-top: none; }
+  .corner.br { bottom: 24px; right: 24px; border-left: none; border-top: none; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .authors {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1;
+    font-weight: 500;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  h1 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+    color: var(--terracotta);
+    font-weight: 400;
+    display: block;
+  }
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .ornament .line { width: 50px; height: 1px; background: var(--ink); opacity: 0.35; }
+  .ornament .dot { width: 6px; height: 6px; background: var(--terracotta); transform: rotate(45deg); }
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  /* ABOUT BLOCK */
+  .about {
+    max-width: 720px;
+    margin: 0 auto 56px;
+    text-align: center;
+    animation: fadeUp 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .about p {
+    font-family: 'Fraunces', serif;
+    font-weight: 350;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .about p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .about p em {
+    color: var(--terracotta-deep);
+    font-style: italic;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-label::before {
+    content: "";
+    width: 26px;
+    height: 1.5px;
+    background: var(--terracotta);
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto 56px;
+  }
+  .card {
+    position: relative;
+    background: var(--paper-2);
+    border: 1px solid rgba(27, 29, 42, 0.12);
+    padding: 32px 28px 28px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.45s ease, background 0.45s ease;
+    overflow: hidden;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .card:nth-child(1) { animation-delay: 0.2s; }
+  .card:nth-child(2) { animation-delay: 0.3s; }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--terracotta);
+    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .card.teal::before { background: var(--teal); }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,0.35), 0 6px 14px rgba(0,0,0,0.08);
+    background: var(--paper);
+  }
+  .card:hover::before { width: 8px; }
+
+  .card-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .card.teal .card-num { color: var(--teal); }
+
+  .card-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+  }
+
+  .card h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .card h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+  }
+  .card.teal h2 em { color: var(--teal); }
+
+  .card p {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 350;
+    margin-bottom: 22px;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .tag {
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 4px 9px;
+    border: 1px solid var(--rule);
+    background: rgba(255,255,255,0.3);
+  }
+
+  .card-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .card-cta {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-cta .arrow {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+    color: var(--terracotta);
+    font-size: 16px;
+  }
+  .card.teal .card-cta .arrow { color: var(--teal); }
+  .card:hover .card-cta .arrow { transform: translateX(6px); }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    max-width: 900px;
+    margin: 0 auto 56px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 44px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+    animation: fadeUp 0.9s 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .quote-block .mark {
+    font-family: 'Fraunces', serif;
+    font-size: 110px;
+    line-height: 0.6;
+    color: var(--terracotta);
+    font-style: italic;
+    font-weight: 300;
+    align-self: start;
+    margin-top: 22px;
+  }
+  .quote-block p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--paper);
+    letter-spacing: -0.005em;
+  }
+  .quote-block cite {
+    display: block;
+    margin-top: 14px;
+    font-family: 'Manrope', sans-serif;
+    font-style: normal;
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 9.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  footer .left { line-height: 1.5; }
+  footer .left strong {
+    display: block;
+    color: var(--terracotta);
+    letter-spacing: 0.24em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  footer .right {
+    text-align: right;
+    line-height: 1.5;
+  }
+  footer .right strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .container { padding: 40px 20px 30px; }
+    .corner { width: 40px; height: 40px; }
+    .corner.tl, .corner.tr { top: 12px; }
+    .corner.bl, .corner.br { bottom: 12px; }
+    .corner.tl, .corner.bl { left: 12px; }
+    .corner.tr, .corner.br { right: 12px; }
+    .cards { grid-template-columns: 1fr; gap: 18px; }
+    .card { padding: 26px 22px 22px; }
+    .card h2 { font-size: 26px; }
+    .quote-block {
+      padding: 28px 24px;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .quote-block .mark { font-size: 80px; margin-top: 0; }
+    .quote-block p { font-size: 18px; }
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    footer .right { text-align: left; }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<div class="container">
+
+  <header>
+    <div class="eyebrow">Grupo 8 · Trabalho de Grupo</div>
+    <div class="authors">Joaquim Paulino &nbsp;·&nbsp; José Penha</div>
+    <h1>Pluralismo<em>&amp; Diversidade Cultural</em></h1>
+    <div class="ornament">
+      <div class="line"></div>
+      <div class="dot"></div>
+      <div class="line"></div>
+    </div>
+    <p class="subtitle">«A diversidade cultural é tão necessária para a Humanidade como a biodiversidade o é para a natureza.»<br>— UNESCO, 2001</p>
+  </header>
+
+  <section class="about">
+    <p>Este trabalho reúne uma <strong>síntese visual</strong> e uma <strong>reflexão metodológica</strong> sobre o tema do pluralismo e da diversidade cultural, a partir da <em>Declaração Universal sobre a Diversidade Cultural</em> (UNESCO, 2001) e de fontes institucionais como a UNESCO, o Conselho da Europa, a União Europeia, a ONU/UNAOC e a AIMA.</p>
+  </section>
+
+  <div class="section-label">Documentos do Trabalho</div>
+
+  <section class="cards">
+
+    <!-- CARD 1 — Infográfico -->
+    <a class="card" href="infografico.html">
+      <div class="card-num">i.</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="48" height="48" stroke="#B85432" stroke-width="1.8"/>
+        <line x1="14" y1="18" x2="34" y2="18" stroke="#1B1D2A" stroke-width="1.5"/>
+        <line x1="14" y1="24" x2="28" y2="24" stroke="#1B1D2A" stroke-width="1.5"/>
+        <circle cx="44" cy="32" r="8" stroke="#1F4E55" stroke-width="1.5"/>
+        <path d="M14 42 L24 36 L30 40 L40 32 L50 38" stroke="#B85432" stroke-width="1.5" fill="none"/>
+        <line x1="14" y1="50" x2="50" y2="50" stroke="#1B1D2A" stroke-width="1" opacity="0.4"/>
+      </svg>
+      <h2>Infográfico <em>síntese</em></h2>
+      <p>Uma página visual com os princípios fundamentais, marcos normativos, atores institucionais e ideias-chave sobre o tema, organizados para uma leitura rápida e estruturada.</p>
+      <div class="card-meta">
+        <span class="tag">A4 · Vertical</span>
+        <span class="tag">12 secções</span>
+        <span class="tag">UNESCO 2001</span>
+      </div>
+      <div class="card-action">
+        <span class="card-cta">Ver Infográfico <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- CARD 2 — Síntese -->
+    <a class="card teal" href="sintese.html">
+      <div class="card-num">ii.</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 8 H42 L52 18 V56 H14 Z" stroke="#1F4E55" stroke-width="1.8" fill="none"/>
+        <path d="M42 8 V18 H52" stroke="#1F4E55" stroke-width="1.5" fill="none"/>
+        <line x1="20" y1="28" x2="44" y2="28" stroke="#1B1D2A" stroke-width="1.4"/>
+        <line x1="20" y1="34" x2="44" y2="34" stroke="#1B1D2A" stroke-width="1.4"/>
+        <line x1="20" y1="40" x2="44" y2="40" stroke="#1B1D2A" stroke-width="1.4"/>
+        <line x1="20" y1="46" x2="36" y2="46" stroke="#1B1D2A" stroke-width="1.4"/>
+        <circle cx="46" cy="46" r="3" fill="#B85432"/>
+      </svg>
+      <h2>Síntese <em>reflexiva</em></h2>
+      <p>Texto narrativo sobre o processo de pesquisa: critérios de seleção das fontes, palavras-chave, organização da informação e aprendizagens sobre a relação entre diversidade e pluralismo.</p>
+      <div class="card-meta">
+        <span class="tag">A4 · Vertical</span>
+        <span class="tag">Reflexão</span>
+        <span class="tag">Metodologia</span>
+      </div>
+      <div class="card-action">
+        <span class="card-cta">Ver Síntese <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+  </section>
+
+  <blockquote class="quote-block">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p>A diversidade é um <strong style="color: var(--gold);">facto</strong>, mas o pluralismo é uma <strong style="color: var(--gold);">escolha política ativa</strong> que exige diálogo e empatia constante.</p>
+      <cite>Conclusão · Grupo 8</cite>
+    </div>
+  </blockquote>
+
+  <footer>
+    <div class="left">
+      <strong>Cidadania &amp; Desenvolvimento</strong>
+      Trabalho de Grupo · Pluralismo e Diversidade Cultural
+    </div>
+    <div class="right">
+      <strong>Grupo 8</strong>
+      Joaquim Paulino · José Penha
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
